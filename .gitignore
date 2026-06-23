@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+*.log
+
+# Env — never commit real secrets (.env.example is the committed template)
+.env
+.env*.local
+
+.DS_Store
+next-env.d.ts

@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+
+  /* Light theme */
+  --canvas: 247 248 250;
+  --surface: 255 255 255;
+  --surface-2: 248 249 251;
+  --border: 229 231 235;
+  --ink: 17 24 39;
+  --ink-soft: 75 85 99;
+  --ink-faint: 156 163 175;
+  --brand: 99 102 241;
+  --brand-soft: 224 226 255;
+  --positive: 22 163 74;
+  --negative: 220 38 38;
+}
+
+.dark {
+  /* Dark theme — deep neutral, Monarch-inspired */
+  --canvas: 9 11 16;
+  --surface: 18 20 27;
+  --surface-2: 24 27 36;
+  --border: 38 42 54;
+  --ink: 237 239 245;
+  --ink-soft: 158 165 181;
+  --ink-faint: 100 107 124;
+  --brand: 129 132 255;
+  --brand-soft: 38 40 74;
+  --positive: 52 211 153;
+  --negative: 248 113 113;
+}
+
+* {
+  border-color: rgb(var(--border));
+}
+
+html,
+body {
+  background-color: rgb(var(--canvas));
+  color: rgb(var(--ink));
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--border));
+  border-radius: 9999px;
+  border: 2px solid rgb(var(--canvas));
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--ink-faint));
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-border bg-surface shadow-card;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-150 disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .btn-primary {
+    @apply btn bg-brand text-white hover:brightness-110 active:brightness-95 shadow-glow;
+  }
+  .btn-ghost {
+    @apply btn text-ink-soft hover:bg-surface-2 hover:text-ink;
+  }
+  .btn-outline {
+    @apply btn border border-border bg-surface text-ink hover:bg-surface-2;
+  }
+  .input {
+    @apply w-full rounded-xl border border-border bg-surface-2 px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-faint outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-medium uppercase tracking-wide text-ink-faint;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium;
+  }
+}

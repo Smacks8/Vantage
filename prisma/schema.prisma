@@ -1,0 +1,107 @@
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// ---------------------------------------------------------------------------
+// Auth.js (NextAuth) models — these power Google sign-in & sessions.
+// NOTE: the OAuth "Account" model is owned by Auth.js. Our financial accounts
+// live in `FinanceAccount` to avoid the name collision.
+// ---------------------------------------------------------------------------
+model User {
+  id                 String           @id @default(cuid())
+  name               String?
+  email              String?          @unique
+  emailVerified      DateTime?
+  image              String?
+  onboardingComplete Boolean          @default(false)
+  createdAt          DateTime         @default(now())
+
+  accounts           Account[]
+  sessions           Session[]
+  financeAccounts    FinanceAccount[]
+  transactions       Transaction[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ---------------------------------------------------------------------------
+// Domain models — every row is scoped to a User for per-user data isolation.
+// ---------------------------------------------------------------------------
+model FinanceAccount {
+  id           String        @id @default(cuid())
+  userId       String
+  name         String // e.g., "Chase Checking", "Forex Card", "Cash Wallet"
+  type         String // "CASH", "CREDIT_CARD", "MOBILE_BANKING"
+  transactions Transaction[]
+  createdAt    DateTime      @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Transaction {
+  id           String         @id @default(cuid())
+  userId       String
+  date         DateTime // Date the transaction occurred
+  description  String // e.g., "Target Groceries", "Stipend Pay"
+  category     String // e.g., "Food", "Rent", "Utilities", "Tuition", "Income"
+  type         String // "EXPENSE" or "INCOME"
+  amountUsd    Float // Original transaction amount in USD
+  amountInr    Float // Calculated amount in INR (amountUsd * exchangeRate)
+  exchangeRate Float // The rate on that specific date
+  accountId    String
+  account      FinanceAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  createdAt    DateTime       @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([date])
+  @@index([accountId])
+}
+
+// Exchange rates are identical for everyone, so this table is shared globally
+// (not per-user) — one fetch per calendar day benefits all users.
+model ExchangeRate {
+  date     String @id // String format: "YYYY-MM-DD"
+  usdToInr Float // The fetched conversion rate factor
+}
