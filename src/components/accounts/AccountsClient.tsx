@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Plus, Pencil, Trash2, Loader2, X } from "lucide-react";
+import { Plus, Pencil, Trash2, Loader2, X, AlertTriangle } from "lucide-react";
 import { AccountIcon, CurrencyToggle, type Currency } from "@/components/ui";
 import { ACCOUNT_TYPES, accountTypeLabel } from "@/lib/constants";
 import { formatUsd, formatInr } from "@/lib/format";
@@ -22,9 +22,32 @@ export function AccountsClient({ accounts }: { accounts: AccountCard[] }) {
   const [editing, setEditing] = useState<AccountCard | null>(null);
   const [adding, setAdding] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [clearing, setClearing] = useState(false);
+
+  const totalTxns = accounts.reduce((sum, a) => sum + a.txnCount, 0);
 
   function money(usd: number, inr: number) {
     return currency === "USD" ? formatUsd(usd) : formatInr(inr);
+  }
+
+  async function handleClearAll() {
+    if (
+      !confirm(
+        `This permanently deletes ALL ${accounts.length} account(s) and ${totalTxns} transaction(s) and cannot be undone. Continue?`
+      )
+    )
+      return;
+    setClearing(true);
+    try {
+      await fetch("/api/onboarding", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "clear" }),
+      });
+      router.refresh();
+    } finally {
+      setClearing(false);
+    }
   }
 
   async function handleDelete(a: AccountCard) {
@@ -119,6 +142,34 @@ export function AccountsClient({ accounts }: { accounts: AccountCard[] }) {
           </div>
         ))}
       </div>
+
+      {/* Danger zone — clear everything to start fresh */}
+      {accounts.length > 0 && (
+        <div className="card flex flex-col gap-3 border-negative/30 p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-negative/10 text-negative">
+              <AlertTriangle size={18} />
+            </span>
+            <div>
+              <div className="text-sm font-semibold text-ink">
+                Clear all my data
+              </div>
+              <div className="text-xs text-ink-soft">
+                Deletes every account and transaction so you can start fresh
+                (e.g. after exploring the sample data). This can&apos;t be undone.
+              </div>
+            </div>
+          </div>
+          <button
+            className="btn shrink-0 border border-negative/40 bg-negative/10 text-negative hover:bg-negative/20"
+            onClick={handleClearAll}
+            disabled={clearing}
+          >
+            {clearing ? <Loader2 size={16} className="animate-spin" /> : <Trash2 size={16} />}
+            Clear everything
+          </button>
+        </div>
+      )}
 
       {(adding || editing) && (
         <AccountModal

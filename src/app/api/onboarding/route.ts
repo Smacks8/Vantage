@@ -31,6 +31,12 @@ export async function POST(req: NextRequest) {
         });
         return NextResponse.json({ ok: true });
       }
+      case "clear": {
+        // Wipes the user's accounts + transactions but keeps them in the app
+        // (no walkthrough) — for "I explored the sample, now I want real data".
+        await clearUserData(userId);
+        return NextResponse.json({ ok: true });
+      }
       case "reset": {
         // Clears data and re-opens the walkthrough (handy for demos/testing).
         await clearUserData(userId);

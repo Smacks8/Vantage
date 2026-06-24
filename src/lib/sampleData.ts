@@ -104,12 +104,10 @@ export async function generateSampleData(userId: string) {
     }
   }
 
-  // Pre-warm the shared exchange-rate cache for every date we touch.
-  const usedDates = [...new Set(txns.map((t) => dateKey(t.date)))];
-  await prisma.exchangeRate.createMany({
-    data: usedDates.map((k) => ({ date: k, usdToInr: rateForDate(new Date(k)) })),
-    skipDuplicates: true,
-  });
+  // NOTE: we deliberately do NOT write these simulated rates into the shared
+  // ExchangeRate cache — that cache must only ever hold real rates fetched from
+  // the provider, otherwise real transactions on these historical dates would
+  // pick up fake demo values. The synthetic rate is stored per-transaction only.
 
   // Bulk-insert the transactions for this user.
   await prisma.transaction.createMany({
