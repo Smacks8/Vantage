@@ -1,11 +1,14 @@
 import { prisma } from "@/lib/prisma";
 
+// Frankfurter serves the ECB's official daily reference rates (free, no key,
+// genuinely historical). NOTE: the old api.frankfurter.app host now 301s to
+// api.frankfurter.dev/v1 — point straight at the current host.
 const BASE_URL =
-  process.env.EXCHANGE_RATE_BASE_URL ?? "https://api.frankfurter.app";
+  process.env.EXCHANGE_RATE_BASE_URL ?? "https://api.frankfurter.dev/v1";
 
 // A sane fallback used only if the network provider is unreachable AND we have
 // no cached rate anywhere near the requested date. Keeps the app usable offline.
-const FALLBACK_RATE = 83.5;
+const FALLBACK_RATE = 94.0;
 
 /** Normalize any Date / ISO string to a "YYYY-MM-DD" key (UTC). */
 export function toDateKey(input: Date | string): string {
