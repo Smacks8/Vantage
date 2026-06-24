@@ -12,6 +12,8 @@ import {
   Clapperboard,
   Repeat,
   Receipt,
+  Shapes,
+  PlusCircle,
   Banknote,
   Wallet,
   CreditCard,
@@ -34,7 +36,9 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
   Entertainment: Clapperboard,
   Subscriptions: Repeat,
   "Fees & Charges": Receipt,
+  Other: Shapes,
   Income: Banknote,
+  "Other Income": PlusCircle,
 };
 
 export function CategoryIcon({

@@ -28,7 +28,9 @@ export const CATEGORIES: CategoryMeta[] = [
   { name: "Entertainment", hex: "#14b8a6", type: "EXPENSE" },
   { name: "Subscriptions", hex: "#a855f7", type: "EXPENSE" },
   { name: "Fees & Charges", hex: "#64748b", type: "EXPENSE" },
+  { name: "Other", hex: "#94a3b8", type: "EXPENSE" },
   { name: "Income", hex: "#22c55e", type: "INCOME" },
+  { name: "Other Income", hex: "#84cc16", type: "INCOME" },
 ];
 
 export const CATEGORY_NAMES = CATEGORIES.map((c) => c.name);
