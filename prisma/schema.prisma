@@ -25,6 +25,8 @@ model User {
   sessions           Session[]
   financeAccounts    FinanceAccount[]
   transactions       Transaction[]
+  budgets            Budget[]
+  recurringRules     RecurringRule[]
 }
 
 model Account {
@@ -68,10 +70,11 @@ model VerificationToken {
 model FinanceAccount {
   id           String        @id @default(cuid())
   userId       String
-  name         String // e.g., "Chase Checking", "Forex Card", "Cash Wallet"
-  type         String // "CASH", "CREDIT_CARD", "MOBILE_BANKING"
-  transactions Transaction[]
-  createdAt    DateTime      @default(now())
+  name           String // e.g., "Chase Checking", "Forex Card", "Cash Wallet"
+  type           String // "CASH", "CREDIT_CARD", "MOBILE_BANKING"
+  transactions   Transaction[]
+  recurringRules RecurringRule[]
+  createdAt      DateTime        @default(now())
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
@@ -104,4 +107,41 @@ model Transaction {
 model ExchangeRate {
   date     String @id // String format: "YYYY-MM-DD"
   usdToInr Float // The fetched conversion rate factor
+}
+
+// A monthly spending budget for a category (USD). One per category per user.
+model Budget {
+  id        String   @id @default(cuid())
+  userId    String
+  category  String
+  amountUsd Float
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, category])
+  @@index([userId])
+}
+
+// A template that auto-creates transactions on a schedule (rent, stipend, etc).
+model RecurringRule {
+  id          String    @id @default(cuid())
+  userId      String
+  description String
+  category    String
+  type        String // "EXPENSE" | "INCOME"
+  amountUsd   Float
+  accountId   String
+  frequency   String // "MONTHLY" | "WEEKLY"
+  dayOfMonth  Int       @default(1) // 1-28, for MONTHLY
+  weekday     Int       @default(1) // 0-6 (Sun-Sat), for WEEKLY
+  active      Boolean   @default(true)
+  nextRunDate DateTime
+  lastRunDate DateTime?
+  createdAt   DateTime  @default(now())
+
+  user    User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  account FinanceAccount @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }

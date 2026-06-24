@@ -3,6 +3,7 @@ import { Sparkles } from "lucide-react";
 import { redirect } from "next/navigation";
 import { getUserId } from "@/lib/auth-helpers";
 import { getDashboardData } from "@/lib/queries";
+import { materializeDueRecurring } from "@/lib/recurring";
 import { DashboardClient } from "@/components/dashboard/DashboardClient";
 
 export const dynamic = "force-dynamic";
@@ -10,6 +11,9 @@ export const dynamic = "force-dynamic";
 export default async function DashboardPage() {
   const userId = await getUserId();
   if (!userId) redirect("/login");
+
+  // Create any transactions due from recurring rules (cheap no-op when none).
+  await materializeDueRecurring(userId).catch(() => {});
 
   const data = await getDashboardData(userId);
 

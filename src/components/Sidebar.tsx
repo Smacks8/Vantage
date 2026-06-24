@@ -13,12 +13,18 @@ import {
   X,
   LogOut,
   HelpCircle,
+  PiggyBank,
+  Repeat,
+  BarChart3,
 } from "lucide-react";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 const NAV = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
   { href: "/transactions", label: "Transactions", icon: ArrowLeftRight },
+  { href: "/analytics", label: "Analytics", icon: BarChart3 },
+  { href: "/budgets", label: "Budgets", icon: PiggyBank },
+  { href: "/recurring", label: "Recurring", icon: Repeat },
   { href: "/accounts", label: "Accounts", icon: Wallet },
 ];
 
