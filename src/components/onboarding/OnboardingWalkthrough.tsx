@@ -25,7 +25,7 @@ type Props = {
 const STEPS = [
   {
     icon: Globe2,
-    title: "Welcome to Abroad 🌍",
+    title: "Welcome to Vantage 🌍",
     body: "Your dual-currency money tracker for studying abroad. Log what you spend in US dollars, and we'll show you exactly what it costs back home in rupees — automatically.",
     points: [],
   },

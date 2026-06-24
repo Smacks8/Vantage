@@ -3,14 +3,14 @@ import "./globals.css";
 import { ServiceWorker } from "@/components/ServiceWorker";
 
 export const metadata: Metadata = {
-  title: "Abroad · Finance Tracker",
+  title: "Vantage · Finance Tracker",
   description:
     "Dual-currency personal finance tracker for international students — log spending in USD, see it in INR.",
   manifest: "/manifest.webmanifest",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",
-    title: "Abroad",
+    title: "Vantage",
   },
   icons: {
     icon: "/icons/icon.svg",

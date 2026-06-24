@@ -63,7 +63,7 @@ export function Sidebar({ user }: { user: SidebarUser }) {
         <Globe2 size={20} />
       </div>
       <div className="leading-tight">
-        <div className="text-sm font-semibold text-ink">Abroad</div>
+        <div className="text-sm font-semibold text-ink">Vantage</div>
         <div className="text-xs text-ink-faint">USD · INR tracker</div>
       </div>
     </div>

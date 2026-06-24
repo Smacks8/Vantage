@@ -1,4 +1,4 @@
-# Abroad — Dual-Currency Finance Tracker 🌍
+# Vantage — Dual-Currency Finance Tracker 🌍
 
 A hosted, multi-user finance tracker for international students. Each person
 signs in with Google, logs spending in **USD**, and the app fetches the

@@ -1,6 +1,6 @@
 {
-  "name": "Abroad — Finance Tracker",
-  "short_name": "Abroad",
+  "name": "Vantage — Finance Tracker",
+  "short_name": "Vantage",
   "description": "Dual-currency finance tracker for international students. Log spending in USD, see it in INR.",
   "start_url": "/",
   "scope": "/",

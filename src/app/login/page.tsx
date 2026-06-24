@@ -20,7 +20,7 @@ export default function LoginPage() {
             <Globe2 size={28} />
           </div>
           <h1 className="mt-4 text-2xl font-semibold tracking-tight text-ink">
-            Abroad
+            Vantage
           </h1>
           <p className="mt-1 text-sm text-ink-soft">
             Track your spending abroad in USD — see it in INR. Sign in to

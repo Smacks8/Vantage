@@ -1,4 +1,4 @@
-# Deploying Abroad — step-by-step
+# Deploying Vantage — step-by-step
 
 Everything below is free and takes ~30–45 minutes. You'll use four services:
 **GitHub** (stores the code), **Neon** (the database), **Google Cloud** (sign-in),
@@ -106,12 +106,12 @@ This creates the tables in Neon. You do it once, from your machine.
 1. Go to <https://console.cloud.google.com>. Sign in with
    `saismarandrm@gmail.com`.
 2. **Create a project:** top bar → project dropdown → **New Project** → name it
-   `Abroad` → **Create**. Wait a few seconds, then make sure it's selected in
+   `Vantage` → **Create**. Wait a few seconds, then make sure it's selected in
    the top bar.
 3. **OAuth consent screen** (left menu → *APIs & Services* → *OAuth consent
    screen*):
    - User type: **External** → **Create**.
-   - App name: `Abroad`. User support email: your email. Developer contact
+   - App name: `Vantage`. User support email: your email. Developer contact
      email: your email. → **Save and Continue**.
    - Scopes: just **Save and Continue** (defaults are fine).
    - **Test users:** click **Add Users**, add every email you'll invite
@@ -121,7 +121,7 @@ This creates the tables in Neon. You do it once, from your machine.
      no Google review. (Up to 100 testers.)
 4. **Create the OAuth client** (left menu → *Credentials*):
    - **+ Create Credentials** → **OAuth client ID**.
-   - Application type: **Web application**. Name: `Abroad Web`.
+   - Application type: **Web application**. Name: `Vantage Web`.
    - **Authorized JavaScript origins** → **Add URI**:
      - `https://finance-tracker-xxxx.vercel.app` (your Part-4 URL, no trailing slash)
      - `http://localhost:3000` (optional, for local testing)
